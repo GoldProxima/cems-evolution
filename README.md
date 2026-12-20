@@ -109,5 +109,5 @@ See [`CHANGELOG.md`](CHANGELOG.md) for details.
 | Role | Member |
 |---|---|
 | Member 1: Codebase Custodian & Evolution Governance Architect (original author) | Mohamad Akmal Rizal bin Zafer |
-| Member 2: Lead Comprehension & Reverse Engineering Analyst | _(name)_ |
-| Member 3: Lead SCM | _(name)_ |
+| Member 2: Lead Comprehension & Reverse Engineering Analyst | Duncan Bradford S. John |
+| Member 3: Lead SCM | Muhammad Zulaidil Aiqal Bin Ramlee |
