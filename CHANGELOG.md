@@ -1,0 +1,14 @@
+# Changelog
+
+All notable changes to CEMS are documented here.
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow the release tags.
+
+## [Unreleased]
+_Changes merged into `develop` but not yet released go here, grouped as Added / Changed / Fixed / Removed, each with its CR ID._
+
+## [1.0] - Initial legacy baseline
+### Added
+- Imported the original CEMS source code as the maintenance baseline.
+- Sanitized seed data (`cems.sql`): personal names, emails, phone numbers and password hashes replaced with demo values. One poster's contact numbers were blurred, and one unused image containing personal contact details was removed.
+- README with environment requirements and build/run instructions.
+- `.gitignore`, `.gitattributes`, Pull Request template and Change Request issue template.
