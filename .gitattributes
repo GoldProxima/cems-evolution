@@ -1,0 +1,12 @@
+# Normalise line endings in the repository (CRLF on Windows checkouts is fine)
+* text=auto
+*.php text
+*.sql text
+*.css text
+*.js text
+*.md text
+*.ps1 text eol=crlf
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.gif binary
