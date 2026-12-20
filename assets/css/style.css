@@ -1,0 +1,354 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+:root{
+  --bg:#f7fafc;
+  --panel:#ffffff;
+  --muted:#6b7280;
+  --text:#111827;
+  --primary:#2563eb;
+  --primary-600:#1d4ed8;
+  --accent:#0078d4;
+  --card-shadow: 0 6px 18px rgba(15,23,42,0.06);
+}
+
+/* =========================================================
+   GLOBAL RESET & BASE STYLES
+   ========================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding-top:70px; /* account for fixed navbar */
+}
+
+/* Utility container */
+.container{ max-width:1200px; margin:0 auto; padding:20px; }
+
+/* Card */
+.card{ background:var(--panel); border-radius:10px; box-shadow:var(--card-shadow); padding:18px; }
+
+/* Buttons */
+.btn{ display:inline-block; padding:8px 14px; border-radius:8px; text-decoration:none; cursor:pointer; border:none; }
+.btn-primary{ background:var(--primary); color:#fff; }
+.btn-primary:hover{ background:var(--primary-600); }
+.muted{ color:var(--muted); }
+
+/* =========================================================
+   HERO BANNER
+   ========================================================= */
+.hero {
+  background: url("../img/banner.jpg") no-repeat center center/cover;
+  min-height: 45vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+
+.hero .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero .logo {
+  width: 100px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+/* =========================================================
+   NAVIGATION BAR
+   ========================================================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  z-index: 100;
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Brand / Logo */
+.brand {
+  font-size: 1.2rem;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: .4px;
+}
+
+/* Navigation Links */
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+
+.nav-links li a {
+  color: #fff;
+  text-decoration: none;
+  padding: 8px 12px;
+  transition: background 0.2s, color 0.2s;
+  font-weight: 600;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  border-radius: 6px;
+}
+
+/* Hamburger Icon */
+.menu-icon {
+  display: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/* Responsive Navigation */
+@media (max-width: 768px) {
+  .menu-icon {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    background: rgba(0, 0, 0, 0.9);
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    display: none;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links li {
+    margin: 10px 0;
+  }
+}
+
+/* =========================================================
+   MAIN SECTION CONTENT
+   ========================================================= */
+main {
+  padding: 40px 16px;
+  max-width: 1100px;
+  margin: 0 auto 60px;
+}
+
+/* Intro Section */
+.intro {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.intro h2 {
+  font-size: 2rem;
+  margin-bottom: 16px;
+}
+
+/* Listing Section */
+.listing {
+  text-align: center;
+}
+
+.listing h3 {
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+}
+
+/* =========================================================
+   FORM & SECTION CONTENT
+   ========================================================= */
+.section-content {
+  max-width: 760px;
+  margin: 24px auto;
+  padding: 20px 22px;
+  background: var(--panel);
+  border-radius: 10px;
+  box-shadow: var(--card-shadow);
+}
+
+.section-content h3 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+/* Fieldset and Legend */
+fieldset {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 15px 20px;
+  margin-bottom: 20px;
+}
+
+legend {
+  font-weight: bold;
+  color: #444;
+  padding: 0 8px;
+}
+
+/* Input Groups */
+.section-content form div {
+  margin-bottom: 18px;
+}
+
+/* Labels */
+.section-content label {
+  display: block;
+  margin-bottom: 6px;
+  color: #333;
+  font-weight: 500;
+}
+
+/* Input Fields */
+.section-content input[type="text"],
+.section-content input[type="email"],
+.section-content input[type="tel"],
+.section-content input[type="password"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.section-content input:focus {
+  border-color: #0078d4;
+  outline: none;
+  box-shadow: 0 0 4px rgba(0, 120, 212, 0.3);
+}
+
+/* Checkboxes and Radios */
+.section-content input[type="radio"],
+.section-content input[type="checkbox"] {
+  margin-right: 6px;
+}
+
+/* Buttons */
+.section-content .btn,
+.section-content input[type="submit"] {
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.98rem;
+  margin-right: 8px;
+  transition: background-color 0.18s ease;
+}
+
+.section-content .btn:hover {
+  background-color: #006fbf;
+}
+
+/* =========================================================
+   RESPONSIVE FORM DESIGN
+   ========================================================= */
+@media (max-width: 600px) {
+  .section-content {
+    padding: 15px 20px;
+  }
+
+  .section-content form div {
+    margin-bottom: 15px;
+  }
+
+  fieldset {
+    padding: 10px;
+  }
+
+  .section-content button {
+    width: 100%;
+    margin: 8px 0;
+  }
+}
+
+/* =========================================================
+   EVENT TABLE STYLES
+   ========================================================= */
+#event_table { display:grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap:18px; align-items:start; }
+
+#event_table td{ background:var(--panel); border-radius:10px; padding:12px; box-shadow:var(--card-shadow); border:none; }
+
+#event_table td img{ width:100%; height:140px; object-fit:cover; border-radius:8px; margin-bottom:10px; }
+
+#event_table td b{ display:block; margin-top:6px; font-size:1.05rem; }
+
+/* =========================================================
+   RESPONSIVE TABLE DESIGN
+   ========================================================= */
+@media (max-width: 768px) {
+  #event_table,
+  #event_table tr,
+  #event_table td {
+    display: block;
+    width: 100%;
+  }
+
+  #event_table tr {
+    margin-bottom: 15px;
+  }
+
+  #event_table td img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* Badge styles for visibility and status */
+.badge{
+  display:inline-block;
+  padding:4px 8px;
+  border-radius:999px;
+  font-size:0.8rem;
+  font-weight:700;
+  color:#fff;
+  margin-right:6px;
+}
+.badge.public{ background: #10b981; } /* green */
+.badge.private{ background: #f59e0b; } /* amber */
+.badge.full{ background: #ef4444; } /* red */
