@@ -1,11 +1,12 @@
 <?php
 require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../auth/session.php';
+require_once __DIR__ . '/../include/functions.php';
 require_login();
 
 // helper to check ownership or admin
 function user_can_manage_event($conn, $event_id) {
-    if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin') return true;
+    if (is_admin()) return true;
     $s = $conn->prepare("SELECT created_by FROM events WHERE event_id = ? LIMIT 1");
     if ($s === false) return false;
     $s->bind_param('i', $event_id);
@@ -29,8 +30,8 @@ if (isset($_GET['action']) && $_GET['action'] === 'export' && isset($_GET['event
     header('Content-Disposition: attachment; filename="' . $fn . '"');
 
     $out = fopen('php://output', 'w');
-    fputcsv($out, ['registration_id','event_id','name','email','phone','status','created_at']);
-    $q = $conn->prepare("SELECT registration_id,event_id,name,email,phone,status,created_at FROM event_registrations WHERE event_id = ? ORDER BY created_at DESC");
+    fputcsv($out, ['registration_id','event_id','name','email','phone','status','created_at','attendance_status','checked_in_at']);
+    $q = $conn->prepare("SELECT registration_id,event_id,name,email,phone,status,created_at,attendance_status,checked_in_at FROM event_registrations WHERE event_id = ? ORDER BY created_at DESC");
     if ($q === false) {
         http_response_code(500);
         echo 'Database error.';
@@ -40,7 +41,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'export' && isset($_GET['event
     $q->execute();
     $res = $q->get_result();
     while ($row = $res->fetch_assoc()) {
-        fputcsv($out, [$row['registration_id'],$row['event_id'],$row['name'],$row['email'],$row['phone'],$row['status'],$row['created_at']]);
+        fputcsv($out, [$row['registration_id'],$row['event_id'],$row['name'],$row['email'],$row['phone'],$row['status'],$row['created_at'],$row['attendance_status'],$row['checked_in_at']]);
     }
     $q->close();
     fclose($out);
@@ -84,6 +85,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['registration_id'], $_
 
         $return_event = intval($_POST['event_id'] ?? 0);
         header('Location: ' . BASE_URL . '/events/participants.php?id=' . $return_event);
+        exit;
+    }
+
+    // attendance (CR-001)
+    if ($posted_action === 'attended' || $posted_action === 'absent') {
+        markAttendance($conn, $reg_id, ucfirst($posted_action));
+        header('Location: ' . BASE_URL . '/events/participants.php?id=' . $event_id);
         exit;
     }
 

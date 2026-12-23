@@ -7,14 +7,27 @@
  * - Auto-detects protocol and host
  */
 
+// --- Settings (override them in config.local.php) ---
+$settings = [
+    'db_host' => 'localhost',
+    'db_user' => 'root',
+    'db_pass' => '',
+    'db_name' => 'cems',
+    'project_folder' => '/cems/Individual',
+    'debug' => false,
+];
+if (file_exists(__DIR__ . '/config.local.php')) {
+    $settings = array_merge($settings, require __DIR__ . '/config.local.php');
+}
+
 // --- URL and Path Settings ---
 $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' 
              || $_SERVER['SERVER_PORT'] == 443) ? "https://" : "http://";
 
 $host = $_SERVER['HTTP_HOST'];
 
-// Adjust this to your project folder (relative to document root)
-$projectFolder = '/cems/Individual';
+// Project folder (relative to document root)
+$projectFolder = $settings['project_folder'];
 
 // Base URL (for web access - client side)
 define('BASE_URL', $protocol . $host . $projectFolder);
@@ -34,10 +47,10 @@ define('BASE_PATH_ADMIN', BASE_URL . '/admin/');
 define('ROOT_PATH_ADMIN', ROOT_PATH . '/admin/');
 
 // --- Database Connection ---
-$databaseHost = 'localhost';
-$databaseUsername = 'root';
-$databasePassword = '';
-$databaseName = 'cems';
+$databaseHost = $settings['db_host'];
+$databaseUsername = $settings['db_user'];
+$databasePassword = $settings['db_pass'];
+$databaseName = $settings['db_name'];
 
 // Use mysqli with error handling
 $conn = new mysqli($databaseHost, $databaseUsername, $databasePassword, $databaseName);
@@ -50,7 +63,7 @@ if ($conn->connect_error) {
 $conn->set_charset("utf8");
 
 // --- Debug Mode ---
-define('DEBUG_MODE', true); // change to true for development
+define ('DEBUG_MODE', $settings['debug']);
 
 if (DEBUG_MODE) {
     error_reporting(E_ALL);

@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../../config.php';
 require_once __DIR__ . '/../../auth/session.php';
-require_login();
+require_admin();
 
 // 1. Handle Sorting
 $sort_option = $_GET['sort'] ?? 'date'; // Default to 'date'
@@ -19,7 +19,7 @@ switch ($sort_option) {
 // 2. Fetch Events & Participants with Dynamic Sorting
 $sql = "SELECT 
             e.event_id, e.event_name, e.event_date,
-            r.registration_id, r.created_at as reg_date,
+            r.registration_id, r.created_at as reg_date, r.status, r.attendance_status, r.checked_in_at,
             u.user_id, u.name as user_name, u.email as user_email
         FROM events e
         LEFT JOIN event_registrations r ON e.event_id = r.event_id
@@ -138,6 +138,14 @@ while ($row = $result->fetch_assoc()) {
             color: #334155; font-size: 0.95rem;
         }
         .inner-table tr:last-child td { border-bottom: none; }
+
+        /* --- Attendance (CR-001) --- */
+        .att-badge { padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; }
+        .att-attended { background: #dcfce7; color: #15803d; }
+        .att-absent { background: #fee2e2; color: #b91c1c; }
+        .att-pending { background: #f1f5f9; color: #64748b; }
+        .att-btn { border: 1px solid #cbd5e1; background: white; border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+        .export-link { display: block; text-align: right; padding: 12px 25px; color: #4338ca; font-weight: 600; text-decoration: none; }
     </style>
 </head>
 <body>
@@ -166,7 +174,7 @@ while ($row = $result->fetch_assoc()) {
                 <?php foreach ($events_data as $eid => $event): ?>
                     <?php $count = count($event['participants']); ?>
                     
-                    <div class="event-card" id="card-<?= $eid ?>">
+                    <div class="event-card <?= (intval($_GET['id'] ?? 0) === $eid) ? 'open' : '' ?>" id="card-<?= $eid ?>">
                         <div class="event-header" onclick="toggleEvent(<?= $eid ?>)">
                             <div class="event-info">
                                 <h3><?= htmlspecialchars($event['name']) ?></h3>
@@ -181,12 +189,15 @@ while ($row = $result->fetch_assoc()) {
 
                         <div class="event-body">
                             <?php if ($count > 0): ?>
+                                <a class="export-link" href="participant_action.php?action=export&event_id=<?= $eid ?>"><i class="fas fa-file-csv"></i> Export CSV</a>
                                 <table class="inner-table">
                                     <thead>
                                         <tr>
                                             <th>Student Name</th>
                                             <th>Email</th>
                                             <th>Registered Date</th>
+                                            <th>Attendance</th>
+                                            <th>Mark</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -195,6 +206,24 @@ while ($row = $result->fetch_assoc()) {
                                                 <td><strong><?= htmlspecialchars($p['user_name']) ?></strong></td>
                                                 <td><?= htmlspecialchars($p['user_email']) ?></td>
                                                 <td><?= date('d M Y, h:i A', strtotime($p['reg_date'])) ?></td>
+                                                <td>
+                                                    <span class="att-badge att-<?= strtolower($p['attendance_status']) ?>"><?= htmlspecialchars($p['attendance_status']) ?></span>
+                                                    <?php if ($p['checked_in_at']): ?>
+                                                        <br><small><?= date('d M Y, h:i A', strtotime($p['checked_in_at'])) ?></small>
+                                                    <?php endif; ?>
+                                                </td>
+                                                <td>
+                                                    <?php if ($p['status'] === 'Approved'): ?>
+                                                        <form action="participant_action.php" method="POST" style="display:inline;">
+                                                            <input type="hidden" name="registration_id" value="<?= $p['registration_id'] ?>">
+                                                            <input type="hidden" name="event_id" value="<?= $eid ?>">
+                                                            <button type="submit" name="action" value="attended" class="att-btn">Attended</button>
+                                                            <button type="submit" name="action" value="absent" class="att-btn">Absent</button>
+                                                        </form>
+                                                    <?php else: ?>
+                                                        -
+                                                    <?php endif; ?>
+                                                </td>
                                             </tr>
                                         <?php endforeach; ?>
                                     </tbody>

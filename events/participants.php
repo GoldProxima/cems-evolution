@@ -64,6 +64,9 @@ $res = $p_stmt->get_result();
         .bg-red { background: #e74c3c; }
         
         .btn-action { padding: 5px 10px; border-radius: 4px; color: white; text-decoration: none; font-size: 0.85rem; margin-right: 5px;}
+        .bg-grey { background: #95a5a6; }
+        .attendance-form { display: inline; }
+        .attendance-form button { border: none; cursor: pointer; }
     </style>
 </head>
 <body>
@@ -97,6 +100,9 @@ $res = $p_stmt->get_result();
                 </button>
             </form>
         </div>
+        <p style="text-align: right;">
+            <a href="participant_action.php?action=export&event_id=<?= $event_id ?>" class="btn-action" style="background:#2c3e50;"><i class="fas fa-file-csv"></i> Export CSV</a>
+        </p>
         <table>
             <thead>
                 <tr>
@@ -104,6 +110,7 @@ $res = $p_stmt->get_result();
                     <th>Email</th>
                     <th>Status</th>
                     <th>Registered At</th>
+                    <th>Attendance</th>
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -122,9 +129,25 @@ $res = $p_stmt->get_result();
                             </td>
                             <td><?= date('d M Y', strtotime($row['created_at'])) ?></td>
                             <td>
+                                <?php
+                                    $attendance = $row['attendance_status'];
+                                    $att_color = ($attendance == 'Attended') ? 'bg-green' : (($attendance == 'Absent') ? 'bg-red' : 'bg-grey');
+                                ?>
+                                <span class="badge <?= $att_color ?>"><?= htmlspecialchars($attendance) ?></span>
+                                <?php if ($row['checked_in_at']): ?>
+                                    <br><small><?= date('d M Y, h:i A', strtotime($row['checked_in_at'])) ?></small>
+                                <?php endif; ?>
+                            </td>
+                            <td>
                                 <?php if ($status == 'Pending'): ?>
                                     <a href="participant_action.php?id=<?= $row['registration_id'] ?>&action=approve" class="btn-action bg-green" title="Approve"><i class="fas fa-check"></i></a>
                                     <a href="participant_action.php?id=<?= $row['registration_id'] ?>&action=reject" class="btn-action bg-red" title="Reject"><i class="fas fa-times"></i></a>
+                                <?php elseif ($status == 'Approved'): ?>
+                                    <form action="participant_action.php" method="POST" class="attendance-form">
+                                        <input type="hidden" name="registration_id" value="<?= $row['registration_id'] ?>">
+                                        <button type="submit" name="action" value="attended" class="btn-action bg-green">Attended</button>
+                                        <button type="submit" name="action" value="absent" class="btn-action bg-red">Absent</button>
+                                    </form>
                                 <?php else: ?>
                                     <span class="muted" style="font-size:0.8rem;">No actions</span>
                                 <?php endif; ?>
@@ -132,7 +155,7 @@ $res = $p_stmt->get_result();
                         </tr>
                     <?php endwhile; ?>
                 <?php else: ?>
-                    <tr><td colspan="5" style="text-align:center; padding: 20px;">No participants found.</td></tr>
+                    <tr><td colspan="6" style="text-align:center; padding: 20px;">No participants found.</td></tr>
                 <?php endif; ?>
             </tbody>
         </table>

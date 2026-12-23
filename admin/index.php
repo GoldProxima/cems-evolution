@@ -1,6 +1,7 @@
 <?php 
 require_once __DIR__ . '/../config.php'; 
 require_once __DIR__ . '/../auth/session.php'; 
+require_admin();
 
 // 1. Fetch Dynamic Statistics
 $user_count   = $conn->query("SELECT COUNT(*) FROM users")->fetch_row()[0];

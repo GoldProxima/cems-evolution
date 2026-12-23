@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../../config.php';
 require_once __DIR__ . '/../../auth/session.php';
-require_login(); 
+require_admin(); 
 
 // Fetch all events and their feedback statistics
 $sql = "SELECT e.event_id, e.event_name, e.event_date, 
