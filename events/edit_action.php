@@ -24,7 +24,7 @@ $s->close();
 $created_by = intval($row['created_by']);
 $old_poster = $row['poster_path'];
 
-if ($created_by !== intval($_SESSION['user_id']) && (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin')) {
+if ($created_by !== intval($_SESSION['user_id']) && !is_admin()) {
     die('Access denied');
 }
 

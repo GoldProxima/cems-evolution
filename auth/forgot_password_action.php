@@ -12,8 +12,8 @@
           echo "<a href='forgot_password.php'>Go Back</a>";
       } else {
           echo "<h2 style='color: green;'>Success!</h2>";
-          echo "<p>The password for <b>$email</b> has been successfully updated.</p>"; 
-          echo "<p>New Password set to: <i>" . htmlspecialchars($new_password) . "</i></p>";
+          // Escape user input before echoing it (prevents reflected XSS); never echo the password back
+          echo "<p>The password for <b>" . htmlspecialchars($email, ENT_QUOTES, 'UTF-8') . "</b> has been successfully updated.</p>";
           echo "<hr>";
           echo "<a href='login.php'>Login with your new password</a>";
       }

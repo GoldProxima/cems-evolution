@@ -50,7 +50,7 @@ if ($conn->connect_error) {
 $conn->set_charset("utf8");
 
 // --- Debug Mode ---
-define('DEBUG_MODE', true); // change to true for development
+define('DEBUG_MODE', false); // change to true for development only; never show errors to visitors
 
 if (DEBUG_MODE) {
     error_reporting(E_ALL);

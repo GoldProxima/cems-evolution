@@ -5,7 +5,7 @@ require_login();
 
 // helper to check ownership or admin
 function user_can_manage_event($conn, $event_id) {
-    if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin') return true;
+    if (is_admin()) return true;
     $s = $conn->prepare("SELECT created_by FROM events WHERE event_id = ? LIMIT 1");
     if ($s === false) return false;
     $s->bind_param('i', $event_id);
