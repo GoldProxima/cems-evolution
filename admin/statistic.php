@@ -1,6 +1,7 @@
 <?php 
 require_once __DIR__ . '/../config.php'; 
 require_once __DIR__ . '/../auth/session.php';
+require_admin();
 
 // Fetch basic platform statistics
 $users_c  = $conn->query("SELECT COUNT(*) AS cnt FROM users")->fetch_assoc()['cnt'] ?? 0;

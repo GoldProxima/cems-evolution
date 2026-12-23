@@ -21,7 +21,7 @@ $stmt->close();
 
 // permission: owner or admin
 $is_owner = intval($event['created_by']) === intval($_SESSION['user_id']);
-$is_admin = isset($_SESSION['role']) && $_SESSION['role'] === 'admin';
+$is_admin = is_admin();
 if (! $is_owner && ! $is_admin) {
     http_response_code(403);
     echo 'Access denied.'; exit;

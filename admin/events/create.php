@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../../config.php';
 require_once __DIR__ . '/../../auth/session.php';
-require_login();
+require_admin();
 
 // fetch categories for the dropdown
 $cats = [];

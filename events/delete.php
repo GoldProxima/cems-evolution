@@ -20,7 +20,7 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
         $created_by = intval($row['created_by']);
         $poster_path = $row['poster_path'];
 
-        if ($created_by !== intval($_SESSION['user_id']) && (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin')) {
+        if ($created_by !== intval($_SESSION['user_id']) && !is_admin()) {
             $message = '⚠️ You do not have permission to delete this event.';
         } else {
             $stmt_delete = $conn->prepare("DELETE FROM events WHERE event_id = ?");

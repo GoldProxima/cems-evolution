@@ -3,6 +3,7 @@ require_once __DIR__ . '/../../config.php';
 require_once __DIR__ . '/../../auth/session.php';
 // --- [UPDATED] Include functions ---
 require_once __DIR__ . '/../../include/functions.php';
+require_admin();
 
 // Handle export
 if (isset($_GET['action']) && $_GET['action'] === 'export' && isset($_GET['event_id'])) {

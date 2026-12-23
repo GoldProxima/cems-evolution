@@ -63,7 +63,7 @@ if ($conn->connect_error) {
 $conn->set_charset("utf8");
 
 // --- Debug Mode ---
-define('DEBUG_MODE', $settings['debug']);
+define ('DEBUG_MODE', $settings['debug']);
 
 if (DEBUG_MODE) {
     error_reporting(E_ALL);

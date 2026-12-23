@@ -8,7 +8,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-$created_by = intval($_POST['created_by'] ?? $_SESSION['user_id'] ?? 0);
+// Always take the creator from the logged-in session; never trust a client-supplied value
+$created_by = intval($_SESSION['user_id']);
 $event_name = trim($_POST['event_name'] ?? '');
 $description = trim($_POST['description'] ?? '');
 $category_id = intval($_POST['category_id'] ?? 0);

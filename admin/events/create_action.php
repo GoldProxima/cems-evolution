@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../../config.php'; //global config
 require_once __DIR__ . '/../../auth/session.php';
+require_admin();
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {    
     // Collect form data
@@ -23,8 +24,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       if (!is_dir($upload_dir)) mkdir($upload_dir, 0777, true);
       $filename = time() . '_' . basename($_FILES["poster"]["name"]); //basic rename file to avoid duplicate
       $poster_path = $upload_dir . $filename;
-      move_uploaded_file($_FILES["poster"]["tmp_name"], $poster_path);
-      $poster_filename = $filename; // store filename in DB
+      // Only accept real images (extension allow-list + content check) so scripts can't be uploaded
+      $ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
+      $is_image = @getimagesize($_FILES["poster"]["tmp_name"]) !== false;
+      if (in_array($ext, ['jpg', 'jpeg', 'png', 'gif'], true) && $is_image) {
+        if (move_uploaded_file($_FILES["poster"]["tmp_name"], $poster_path)) {
+          $poster_filename = $filename; // store filename in DB
+        }
+      }
     }
 
     // Insert into database

@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../../config.php';
 require_once __DIR__ . '/../../auth/session.php';
-require_login(); 
+require_admin(); 
 
 // Fetch all events with category names for the table
 $sql = "SELECT e.*, c.categoryName FROM events AS e 

@@ -19,9 +19,11 @@ function is_admin() {
 }
 
 function require_admin() {
-    if (!is_logged_in() || !is_admin()) {
-        header('HTTP/1.1 403 Forbidden');
-        echo "Access denied.";
+    // Visitors who aren't logged in go to the login page; logged-in non-admins get 403.
+    require_login();
+    if (!is_admin()) {
+        http_response_code(403);
+        echo "Access denied. Administrator role required.";
         exit;
     }
 }
