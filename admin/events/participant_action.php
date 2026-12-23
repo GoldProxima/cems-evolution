@@ -13,13 +13,13 @@ if (isset($_GET['action']) && $_GET['action'] === 'export' && isset($_GET['event
     header('Content-Type: text/csv');
     header('Content-Disposition: attachment; filename="' . $fn . '"');
     $out = fopen('php://output', 'w');
-    fputcsv($out, ['registration_id','event_id','name','email','phone','status','created_at']);
-    $q = $conn->prepare("SELECT registration_id,event_id,name,email,phone,status,created_at FROM event_registrations WHERE event_id = ? ORDER BY created_at DESC");
+    fputcsv($out, ['registration_id','event_id','name','email','phone','status','created_at','attendance_status','checked_in_at']);
+    $q = $conn->prepare("SELECT registration_id,event_id,name,email,phone,status,created_at,attendance_status,checked_in_at FROM event_registrations WHERE event_id = ? ORDER BY created_at DESC");
     $q->bind_param('i', $event_id);
     $q->execute();
     $res = $q->get_result();
     while ($row = $res->fetch_assoc()) {
-        fputcsv($out, [$row['registration_id'],$row['event_id'],$row['name'],$row['email'],$row['phone'],$row['status'],$row['created_at']]);
+        fputcsv($out, [$row['registration_id'],$row['event_id'],$row['name'],$row['email'],$row['phone'],$row['status'],$row['created_at'],$row['attendance_status'],$row['checked_in_at']]);
     }
     $q->close();
     fclose($out);
@@ -38,6 +38,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['registration_id'], $_
         $d->close();
         $return_event = intval($_POST['event_id'] ?? 0);
         header('Location: participants.php?id=' . $return_event);
+        exit;
+    }
+
+    // attendance (CR-001)
+    if ($actionOp === 'attended' || $actionOp === 'absent') {
+        markAttendance($conn, $reg_id, ucfirst($actionOp));
+        header('Location: participants.php?id=' . intval($_POST['event_id'] ?? 0));
         exit;
     }
 
