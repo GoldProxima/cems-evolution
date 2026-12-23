@@ -37,7 +37,7 @@ No build step or package manager is used in v1.0. The application runs directly 
    git clone https://github.com/<your-username>/<repo-name>.git C:/xampp/htdocs/cems/Individual
    ```
 3. Open <http://localhost/phpmyadmin>, create a database named **`cems`** (collation `utf8mb4_general_ci`), then **Import** `cems.sql`.
-4. The default database credentials in `config.php` are XAMPP's defaults (`root`, empty password). Change them there if your setup differs.
+4. Import `migrations/002_attendance.sql` into the same database (v2.0 only). If your database settings are different, copy `config.example.php` to `config.local.php` and edit it.
 5. Open <http://localhost/cems/Individual/>.
 
 Optional connectivity check: `php scripts/test_db_connection.php` (run from the project folder).
