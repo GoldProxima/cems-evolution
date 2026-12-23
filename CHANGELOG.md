@@ -3,8 +3,7 @@
 All notable changes to CEMS are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow the release tags.
 
-## [Unreleased]
-_Changes merged into `develop` but not yet released go here, grouped as Added / Changed / Fixed / Removed, each with its CR ID._
+## [2.0] - 2026-12-23
 
 ### Added
 - Organizers and admins can mark participants as Attended or Absent, and the CSV export includes it. (CR-001, #1)
