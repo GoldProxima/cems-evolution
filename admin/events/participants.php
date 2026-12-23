@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../../config.php';
 require_once __DIR__ . '/../../auth/session.php';
-require_login();
+require_admin();
 
 // 1. Handle Sorting
 $sort_option = $_GET['sort'] ?? 'date'; // Default to 'date'

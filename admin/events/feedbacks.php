@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../../config.php';
 require_once __DIR__ . '/../../auth/session.php';
-require_login();
+require_admin();
 
 // Matches the 'event_id' sent from manage.php
 $event_id = intval($_GET['event_id'] ?? 0);

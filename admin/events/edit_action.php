@@ -3,7 +3,7 @@ require_once __DIR__ . '/../../config.php';
 require_once __DIR__ . '/../../include/functions.php'; // Ensure this path is correct for notifications
 require_once __DIR__ . '/../../auth/session.php';
 
-require_login();
+require_admin();
 
 $message = "";
 $status_icon = "";
