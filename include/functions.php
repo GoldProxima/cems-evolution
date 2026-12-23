@@ -52,4 +52,25 @@ function sendNotification($conn, $user_id, $message, $email, $name) {
     // Attempt to send email
     @mail($email, $email_subject, $email_body, $headers);
 }
+
+/**
+ * Records whether a participant attended an event (CR-001).
+ * Used by both events/ and admin/events/ so the rule lives in one place.
+ *
+ * $status must be 'Attended' or 'Absent'. Only approved registrations can be marked.
+ * The check-in time is saved for 'Attended' and cleared for 'Absent'.
+ */
+function markAttendance($conn, $registration_id, $status) {
+    if (!in_array($status, ['Attended', 'Absent'], true)) {
+        return false;
+    }
+    $stmt = $conn->prepare("UPDATE event_registrations
+                            SET attendance_status = ?, checked_in_at = IF(? = 'Attended', NOW(), NULL)
+                            WHERE registration_id = ? AND status = 'Approved'");
+    $stmt->bind_param('ssi', $status, $status, $registration_id);
+    $stmt->execute();
+    $ok = $stmt->affected_rows > 0;
+    $stmt->close();
+    return $ok;
+}
 ?>
